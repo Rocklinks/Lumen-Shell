@@ -1,0 +1,22 @@
+Origin: Lumen
+Label: Lumen
+Suite: stable
+Version: 1.1
+Codename: stable
+Architectures: amd64 source
+Components: main
+Description: APT repository for the Lumen desktop shell v1.1 (XFCE and labwc)
+Date: Sun, 29 Nov 2026 03:07:01 UTC
+Acquire-By-Hash: no
+MD5Sum: 318df6084dcc3fd31ff5b1c79b167b5d 713 main/binary-amd64/Packages
+ f286e031db2696b40e3c05ecf2579764 531 main/binary-amd64/Packages.gz
+ fbf38d5ebd68ff40b4f2a7b161b845b4 584 main/source/Sources
+ 483b0151a20a5fd761470a2a627e3af8 447 main/source/Sources.gz
+SHA1: 82c8ef66f2e0cf189f916f4ec93f321414aaf73a 713 main/binary-amd64/Packages
+ 5604231dc22df17819b5f04de93688c4af3b0006 531 main/binary-amd64/Packages.gz
+ b84c225528cd684d8153391007720089c40d8c00 584 main/source/Sources
+ cd3039f64ac365498a330d4c4aa5895b9128972d 447 main/source/Sources.gz
+SHA256: 0f569f4e1f3a42d82564378802f755af45f6ee91c958e7c32fe2ee9d529bd7a7 713 main/binary-amd64/Packages
+ bce5fc6ef678468f96d1aab83dc7e0bf70183bef4b1cd3302f0379e5ea935bd4 531 main/binary-amd64/Packages.gz
+ 05a296da714b3ac700ffcb8306e336fb6aac9cd5fef62a99ed4dd50eb9fafdcd 584 main/source/Sources
+ 5813c3506035edbdfd987993200b33ec7a2d031fe9ed6547292a66fafbda8988 447 main/source/Sources.gz

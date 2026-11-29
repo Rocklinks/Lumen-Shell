@@ -1,0 +1,16 @@
+Package: lumen
+Version: 1.1-1
+Section: x11
+Priority: optional
+Architecture: amd64
+Depends: libc6 (>= 2.38), libgcc-s1
+Recommends: labwc | xfce4-session, networkmanager, bluez, pipewire-pulse | pulseaudio-utils
+Maintainer: Rocky Bhai <rocky@localhost>
+Description: Lumen 1.1 - lightweight GNOME-style desktop shell for XFCE and labwc
+ Top bar, dock, app grid, Quick Settings, Settings, lock screen, notifications,
+ Bluetooth and Lumen Connect in one static-feeling Rust binary (std only).
+Filename: pool/main/l/lumen/lumen_1.1-1_amd64.deb
+Size: 1242464
+MD5sum: 047aa15156acff41ab2767d7d8cde9da
+SHA1: 1d709a03fbd8e084075e5306f9bbdbd67b2840e0
+SHA256: ef2f77cf2dfd90678acec04b2395a8f1c6471554e54d008218e8c6d54434de85
