@@ -1,0 +1,37 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Lumen
+Label: Lumen
+Suite: stable
+Version: 1.1
+Codename: stable
+Architectures: amd64 source
+Components: main
+Description: APT repository for the Lumen desktop shell v1.1 (XFCE and labwc)
+Date: Sun, 29 Nov 2026 03:13:07 UTC
+Acquire-By-Hash: no
+MD5Sum: 318df6084dcc3fd31ff5b1c79b167b5d 713 main/binary-amd64/Packages
+ 245f9fcb42ee9a71955c41553c51dee6 531 main/binary-amd64/Packages.gz
+ 6df9827a557f8c49890d8c95561a584b 429 main/source/Sources
+ a3f1f587240773338a0aa1804aa4e553 347 main/source/Sources.gz
+SHA1: 82c8ef66f2e0cf189f916f4ec93f321414aaf73a 713 main/binary-amd64/Packages
+ c17890542df18167397efafc49efb17e71b6b3ed 531 main/binary-amd64/Packages.gz
+ eed91abac9722ad4ba60e542bac194133aec66d9 429 main/source/Sources
+ e2fc22d2675d1f86d3750b597add6e598706b626 347 main/source/Sources.gz
+SHA256: 0f569f4e1f3a42d82564378802f755af45f6ee91c958e7c32fe2ee9d529bd7a7 713 main/binary-amd64/Packages
+ 4c43f46290ca8e54c86077bf6a8907285ff6e15e7ceb1c1080306927b5c78c05 531 main/binary-amd64/Packages.gz
+ 8e9c16dce373a96960887a4a906056441d729722a80af0a18a8aea7cad09c953 429 main/source/Sources
+ c6eb57e4756b535c51d90ebf403be50f77e4861318e1e533008ddb5cfc2baab8 347 main/source/Sources.gz
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCgAdFiEEGqCQiYRKirD0tEjmL0f7v6pUyrAFAmsLmEQACgkQL0f7v6pU
+yrDnwQf+MzJi+zaheFd+CLMBkeAuSSxTxPpkBAi95uj7J2o3Brqv2wyyazvGs0Zh
+ueMc9yiNlUlGy6AakaC6niKL3BM3WCGYM0ScK/EpRdZxZj62KW1kURudvj++g+Qt
+ZkpUS5i9/HJQe2prm4apaXa5PjoKSyVFZeRfoeaguLCCwTHP08HeVvqXPuFuCKAl
+98Vm14Sh1VOqbJP3PKJEHrjiY0oRUnXnACiRWC9G3eFFgPqGaRuWHzeWwTEb+spF
+RSApt5iZIXupNdECAX1P3MbgEwvVfVItplAEITh5OT5epla9MNYjj7DX64T+DrEf
+QoReyr57BU57kT6OpE67bLvxnGxePA==
+=OHtq
+-----END PGP SIGNATURE-----
