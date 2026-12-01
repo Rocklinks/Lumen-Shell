@@ -1,10 +1,13 @@
 # Lumen 1.4.0 package recipe
 #
-# This file describes how to build the Arch, Debian and Fedora packages
+# Build the Arch (.pkg.tar.zst), Debian (.deb) and Fedora (.rpm) packages
 # from the `lumen` binary AFTER it has been uploaded to GitHub.
 #
 # The packages are Release-section / GitHub Release assets only.
 # They are NOT built from this repo and NOT listed on the main page.
+#
+# All three packages are produced with plain shell commands (heredocs)
+# from this single file — no separate helper script is needed.
 
 project: lumen
 version: 1.4.0
@@ -43,11 +46,12 @@ packages:
       notifications, Bluetooth and Lumen Connect in one static-feeling Rust
       binary (std only).
     installed_size: 3092
-    # Build steps (run after downloading the `lumen` binary asset):
+    # Build steps (run after downloading the `lumen` binary asset).
     build:
-      - "mkdir -p pkgdeb/DEBIAN pkgdeb/usr/bin pkgdeb/usr/share/applications pkgdeb/usr/share/doc/lumen pkgdeb/usr/share/lumen"
+      - "rm -rf pkgdeb && mkdir -p pkgdeb/DEBIAN pkgdeb/usr/bin pkgdeb/usr/share/applications pkgdeb/usr/share/doc/lumen pkgdeb/usr/share/lumen"
       - "install -m 0755 lumen pkgdeb/usr/bin/lumen"
-      - "cat > pkgdeb/DEBIAN/control <<'EOF'
+      - "printf '2.0\n' > debian-binary"
+      - "cat > pkgdeb/DEBIAN/control <<'DEBCONTROL'
 Package: lumen
 Version: 1.4.0-1
 Section: x11
@@ -60,8 +64,12 @@ Description: Lumen 1.4 - lightweight GNOME-style desktop shell for XFCE and labw
  Top bar, dock, app grid, Quick Settings, Settings, lock screen, notifications,
  Bluetooth and Lumen Connect in one static-feeling Rust binary (std only).
 Installed-Size: 3092
-EOF"
-      - "dpkg-deb --build pkgdeb lumen_1.4.0-1_amd64.deb"
+DEBCONTROL"
+      - "tar -C pkgdeb -czf control.tar.gz DEBIAN"
+      - "rm -rf datastage && mkdir -p datastage/usr/bin datastage/usr/share/applications datastage/usr/share/doc/lumen datastage/usr/share/lumen"
+      - "install -m 0755 lumen datastage/usr/bin/lumen"
+      - "tar -C datastage -cJf data.tar.xz usr"
+      - "ar r lumen_1.4.0-1_amd64.deb debian-binary control.tar.gz data.tar.xz"
 
   # ---------- Arch (.pkg.tar.zst) ----------
   arch:
@@ -79,9 +87,9 @@ EOF"
     description: "Lightweight GNOME-style desktop shell for XFCE and labwc (Rust, std only)"
     # Build steps:
     build:
-      - "mkdir -p pkgarch/usr/bin pkgarch/usr/share/applications pkgarch/usr/share/doc/lumen pkgarch/usr/share/lumen"
+      - "rm -rf pkgarch && mkdir -p pkgarch/usr/bin pkgarch/usr/share/applications pkgarch/usr/share/doc/lumen pkgarch/usr/share/lumen"
       - "install -m 0755 lumen pkgarch/usr/bin/lumen"
-      - "cat > pkgarch/.PKGINFO <<'EOF'
+      - "cat > pkgarch/.PKGINFO <<'ARCHINFO'
 pkgname = lumen
 pkgbase = lumen
 pkgver = 1.4.0-1
@@ -94,7 +102,7 @@ depend = glibc
 optdepend = labwc: Wayland session
 optdepend = networkmanager: Wi-Fi
 optdepend = bluez: Bluetooth
-EOF"
+ARCHINFO"
       - "tar -C pkgarch -cf - . | zstd > lumen-1.4.0-1-x86_64.pkg.tar.zst"
 
   # ---------- Fedora (.rpm) ----------
@@ -107,13 +115,33 @@ EOF"
       Top bar, dock, app grid, Quick Settings, Settings, lock screen,
       notifications, Bluetooth and Lumen Connect in one Rust binary.
     url: "https://localhost/lumen"
+    # Build steps: plain shell + an inline Python heredoc to assemble the RPM.
     build:
-      - "mkdir -p pkgrpm/usr/bin pkgrpm/usr/share/applications pkgrpm/usr/share/doc/lumen pkgrpm/usr/share/lumen"
+      - "rm -rf pkgrpm && mkdir -p pkgrpm/usr/bin pkgrpm/usr/share/applications pkgrpm/usr/share/doc/lumen pkgrpm/usr/share/lumen"
       - "install -m 0755 lumen pkgrpm/usr/bin/lumen"
-      - "# Create an uncompressed cpio archive, then gzip it as the RPM payload"
       - "cd pkgrpm && find . | cpio -o -H newc | gzip > ../payload.gz && cd .."
-      - "# Assemble a minimal RPM (lead + header + gzipped cpio payload)"
-      - "python3 scripts/make_rpm.py lumen-1.4.0-1.x86_64.rpm payload.gz"
+      - "python3 - <<'RPM'
+import os, struct, sys, time
+payload_path='payload.gz'; output='lumen-1.4.0-1.x86_64.rpm'
+with open(payload_path,'rb') as f: payload=f.read()
+now=int(time.time())
+name=b'lumen'; version=b'1.4.0'; release=b'1'
+summary=b'Lumen 1.4 - lightweight GNOME-style desktop shell'
+description=b'Lumen 1.4 - lightweight GNOME-style desktop shell for XFCE and labwc.\\n'
+url=b'https://localhost/lumen'; arch=b'x86_64'; group=b'System Environment/Shells'; os_str=b'linux'
+entries=[(1000,6,name),(1001,6,version),(1002,6,release),(1010,6,summary),(1013,6,description),(1116,6,url),(1044,6,arch),(1085,6,group),(1035,6,os_str),(1214,3,struct.pack('>I',len(payload))),(1004,3,struct.pack('>I',now)),(1124,3,struct.pack('>I',now))]
+magic=b'\\x8e\\xad\\xe8\\x01'; reserved=b'\\x00\\x00\\x00'
+index_count=struct.pack('>H',len(entries))
+store=b''.join(v for _,_,v in entries); idx=b''; so=0
+for tag,typ,val in entries:
+    idx+=struct.pack('>IIII',tag,typ,so,len(val)); so+=len(val)
+header=magic+reserved+index_count+struct.pack('>I',len(store))+idx+store
+header+=b'\\x00'*((-len(header))%8)
+lead=b'\\xed\\xab\\xee\\xdb'+b'\\x03\\x00'+b'\\x00\\x00'+b'\\x00\\x00'+b'\\x00'*86
+assert len(lead)==96
+with open(output,'wb') as f: f.write(lead+header+payload)
+print('wrote',output,os.path.getsize(output))
+RPM"
 
 # Assets to upload to the GitHub Release (Release section only).
 release_assets:
