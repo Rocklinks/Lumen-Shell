@@ -6,20 +6,20 @@ Codename: stable
 Architectures: amd64 source
 Components: main
 Description: APT repository for the Lumen desktop shell v1.4.0 (XFCE and labwc)
-Date: Tue, 01 Dec 2026 13:42:25 UTC
+Date: Tue, 01 Dec 2026 13:43:57 UTC
 Acquire-By-Hash: no
 MD5Sum:
- d763053cf59d7910adb4c448f3a51861 751 main/binary-amd64/Packages
- befb20f50379fbc4a134e1f76fd5a6ed 555 main/binary-amd64/Packages.gz
- 9bb807223c718264455164abe5a513c5 600 main/source/Sources
- b95220bf34fbfc2411c37586d71df90d 456 main/source/Sources.gz
+ 69346b2747fa9c380b1295a98b42cab2 738 main/binary-amd64/Packages
+ 421ace0e623a707a32f7074b55230fe5 547 main/binary-amd64/Packages.gz
+ 3344e449b16f1210efc2b7448a6cd171 588 main/source/Sources
+ bb5dd0be93e3dfcc832cf7d1b06c156e 447 main/source/Sources.gz
 SHA1:
- 8a7e2810876b7741602561351440474e1991292b 751 main/binary-amd64/Packages
- 53bfb4c855c7e1884c9c7215c39ad5fed9533ac7 555 main/binary-amd64/Packages.gz
- 87b9b2dab2956c456d29615b55c35124f1ab6d40 600 main/source/Sources
- de2a2d07101d383f43595b575cadcb31d57ee776 456 main/source/Sources.gz
+ 48e572bdac016f203796a21420d2436dd4dc09ee 738 main/binary-amd64/Packages
+ e2fde698a02cf22beff001b243b7b3cb10ceebd1 547 main/binary-amd64/Packages.gz
+ 165eddbbc4b2c801dda286ddc11ebd30848e3f14 588 main/source/Sources
+ b1be5df71225dc225d2cb325b5830f7ac2576c53 447 main/source/Sources.gz
 SHA256:
- 2875fba7e2e3c09b71c0910cc49eec461c83f9a391165288a7bec19e54fddb80 751 main/binary-amd64/Packages
- e5492f7dba109a8660f8176da07a96e7737188fe757d3947cab4fdc137966624 555 main/binary-amd64/Packages.gz
- 6935bd346e765dc011d614e3cf7be5d053415f0c599c6458673750728cbb25ad 600 main/source/Sources
- 07f1bf1187ab038f473bb158d9dda0800a16c557134960fcd20bb0c65cac958c 456 main/source/Sources.gz
+ ca76c57bf669d4eca71fadcba874077b54e16ae65fe0e5b6f2ecf47c537e57d2 738 main/binary-amd64/Packages
+ 4f370f1ff66459fd15f83f639c559730df06e36b936133fc6ed2207b411b92e8 547 main/binary-amd64/Packages.gz
+ 096139e251056b291f56c8e95684184bc3e074ce8dd54b704982c1acfb58d693 588 main/source/Sources
+ bd83b655a2f7cfa7b3fa668c5f1ccfbd068bfd9da18b79af2150d691b2046d2f 447 main/source/Sources.gz
