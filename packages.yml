@@ -1,0 +1,124 @@
+# Lumen 1.4.0 package recipe
+#
+# This file describes how to build the Arch, Debian and Fedora packages
+# from the `lumen` binary AFTER it has been uploaded to GitHub.
+#
+# The packages are Release-section / GitHub Release assets only.
+# They are NOT built from this repo and NOT listed on the main page.
+
+project: lumen
+version: 1.4.0
+release: 1
+
+# Files that live on the main page of this repo.
+main_page:
+  binary: lumen
+  source: lumen-1.4.0-src.tar.gz
+
+# The binary is uploaded as a GitHub Release asset. Packages are then
+# generated locally (or in CI) from that downloaded binary and re-uploaded
+# as additional Release assets.
+binary_asset: lumen
+source_asset: lumen-1.4.0-src.tar.gz
+
+packages:
+  # ---------- Debian (.deb) ----------
+  deb:
+    filename: lumen_1.4.0-1_amd64.deb
+    section: x11
+    priority: optional
+    architecture: amd64
+    maintainer: "Rocky Bhai <rocky@localhost>"
+    depends:
+      - "libc6 (>= 2.39)"
+      - libgcc-s1
+    recommends:
+      - "labwc | xfce4-session"
+      - networkmanager
+      - bluez
+      - "pipewire-pulse | pulseaudio-utils"
+    description: |
+      Lumen 1.4 - lightweight GNOME-style desktop shell for XFCE and labwc
+      Top bar, dock, app grid, Quick Settings, Settings, lock screen,
+      notifications, Bluetooth and Lumen Connect in one static-feeling Rust
+      binary (std only).
+    installed_size: 3092
+    # Build steps (run after downloading the `lumen` binary asset):
+    build:
+      - "mkdir -p pkgdeb/DEBIAN pkgdeb/usr/bin pkgdeb/usr/share/applications pkgdeb/usr/share/doc/lumen pkgdeb/usr/share/lumen"
+      - "install -m 0755 lumen pkgdeb/usr/bin/lumen"
+      - "cat > pkgdeb/DEBIAN/control <<'EOF'
+Package: lumen
+Version: 1.4.0-1
+Section: x11
+Priority: optional
+Architecture: amd64
+Depends: libc6 (>= 2.39), libgcc-s1
+Recommends: labwc | xfce4-session, networkmanager, bluez, pipewire-pulse | pulseaudio-utils
+Maintainer: Rocky Bhai <rocky@localhost>
+Description: Lumen 1.4 - lightweight GNOME-style desktop shell for XFCE and labwc
+ Top bar, dock, app grid, Quick Settings, Settings, lock screen, notifications,
+ Bluetooth and Lumen Connect in one static-feeling Rust binary (std only).
+Installed-Size: 3092
+EOF"
+      - "dpkg-deb --build pkgdeb lumen_1.4.0-1_amd64.deb"
+
+  # ---------- Arch (.pkg.tar.zst) ----------
+  arch:
+    filename: lumen-1.4.0-1-x86_64.pkg.tar.zst
+    architecture: x86_64
+    packager: "Rocky Bhai"
+    license: custom
+    url: "https://localhost/lumen"
+    depends:
+      - glibc
+    optdepends:
+      - "labwc: Wayland session"
+      - networkmanager: Wi-Fi
+      - bluez: Bluetooth
+    description: "Lightweight GNOME-style desktop shell for XFCE and labwc (Rust, std only)"
+    # Build steps:
+    build:
+      - "mkdir -p pkgarch/usr/bin pkgarch/usr/share/applications pkgarch/usr/share/doc/lumen pkgarch/usr/share/lumen"
+      - "install -m 0755 lumen pkgarch/usr/bin/lumen"
+      - "cat > pkgarch/.PKGINFO <<'EOF'
+pkgname = lumen
+pkgbase = lumen
+pkgver = 1.4.0-1
+pkgdesc = Lightweight GNOME-style desktop shell for XFCE and labwc (Rust, std only)
+url = https://localhost/lumen
+packager = Rocky Bhai
+arch = x86_64
+license = custom
+depend = glibc
+optdepend = labwc: Wayland session
+optdepend = networkmanager: Wi-Fi
+optdepend = bluez: Bluetooth
+EOF"
+      - "tar -C pkgarch -cf - . | zstd > lumen-1.4.0-1-x86_64.pkg.tar.zst"
+
+  # ---------- Fedora (.rpm) ----------
+  rpm:
+    filename: lumen-1.4.0-1.x86_64.rpm
+    architecture: x86_64
+    summary: "Lumen 1.4 - lightweight GNOME-style desktop shell for XFCE and labwc"
+    description: |
+      Lumen 1.4 - lightweight GNOME-style desktop shell for XFCE and labwc.
+      Top bar, dock, app grid, Quick Settings, Settings, lock screen,
+      notifications, Bluetooth and Lumen Connect in one Rust binary.
+    url: "https://localhost/lumen"
+    build:
+      - "mkdir -p pkgrpm/usr/bin pkgrpm/usr/share/applications pkgrpm/usr/share/doc/lumen pkgrpm/usr/share/lumen"
+      - "install -m 0755 lumen pkgrpm/usr/bin/lumen"
+      - "# Create an uncompressed cpio archive, then gzip it as the RPM payload"
+      - "cd pkgrpm && find . | cpio -o -H newc | gzip > ../payload.gz && cd .."
+      - "# Assemble a minimal RPM (lead + header + gzipped cpio payload)"
+      - "python3 scripts/make_rpm.py lumen-1.4.0-1.x86_64.rpm payload.gz"
+
+# Assets to upload to the GitHub Release (Release section only).
+release_assets:
+  - lumen
+  - lumen-1.4.0-src.tar.gz
+  - lumen_1.4.0-1_amd64.deb
+  - lumen-1.4.0-1-x86_64.pkg.tar.zst
+  - lumen-1.4.0-1.x86_64.rpm
