@@ -1,12 +1,14 @@
 Package: lumen
-Version: 1.1-1
+Version: 1.4.0-1
 Section: x11
 Priority: optional
 Architecture: source
 Maintainer: Rocky Bhai <rocky@localhost>
-Description: Lumen 1.1 - lightweight GNOME-style desktop shell for XFCE and labwc
-Filename: pool/main/l/lumen/lumen-1.1-src.tar.gz
-Size: 528148
-MD5sum: cabe13884ea0b75726ab9fb15cf30923
-SHA1: 4992efa0b3a40bfeae43376e1f245e550a8dd61e
-SHA256: 8cfd5b1ed523d7ef53bec2ee8922f8cc3ebe81a91380b083e27a373053932a8f
+Description: Lumen 1.4 - lightweight GNOME-style desktop shell for XFCE and labwc
+ Top bar, dock, app grid, Quick Settings, Settings, lock screen, notifications,
+ Bluetooth and Lumen Connect in one static-feeling Rust binary (std only).
+Filename: pool/main/l/lumen/lumen-1.4.0-src.tar.gz
+Size: 547729
+MD5sum: 5c0e35044666c2353232b6afa678a484
+SHA1: e143ceeaab429560bc2bf026fc540179adbbf18c
+SHA256: 71b777a0b9f3a0c673f1d6ecc9ecb9fcef6c0913c1cb81ae0e0ce4b6fc15d8df
