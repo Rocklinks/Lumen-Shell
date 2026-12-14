@@ -20,32 +20,6 @@
 - `fedora/` `lumen-1.4.0-1.x86_64.rpm` (ready to install) and `lumen.spec` (builds from source)
 
 ## How to install
-Pick one. Then start Lumen in your session: labwc, add `lumen &` to `~/.config/labwc/autostart`; XFCE, Settings >
-Session and Startup > Application Autostart > add the command `lumen`.
-
-
-
-Nothing else is needed to run it. Wi-Fi uses NetworkManager and Bluetooth uses BlueZ when present.
-
-
-**Security audit (all functions), fixed**
-- Lumen Connect: the phone sent the SFTP user name straight into `sshfs`; a name starting with `-` became an option
-  (`ProxyCommand` = code execution). User, remote path and password are now validated before sshfs runs.
-- PNG decoder (notification icons, wallpapers): a short or damaged header chunk crashed the shell. Fixed; invalid
-  colour/bit-depth pairs are refused. New fuzz tests cover PNG, JPEG and SVG (4000 damaged files each).
-- Wallpaper conversion used a fixed file name in `/tmp` when there was no runtime directory (symlink attack). It now
-  uses only the private `XDG_RUNTIME_DIR`, with a per-process name, and refuses relative paths.
-- Time and timezone commands are shell-quoted like every other script.
-- Checked and found sound: IPC socket (0600, private runtime dir, 128-byte commands), Lumen Connect pairing (pinned
-  certificates, only paired devices can run commands or send files, only commands from the list run, 4 MB packet cap,
-  16 KB identity cap, 32 GB file cap, exclusive 0600 partial files), D-Bus codec (fuzzed), lock-screen password check
-  (`unix_chkpwd`, password on stdin, delay after a wrong try), Wi-Fi/Bluetooth names (always quoted), image-data sizes.
-- Known by design: sshfs to the phone uses `StrictHostKeyChecking=no` (the phone makes a new host key per pairing,
-  as KDE Connect does) and a paired phone can run the commands you list in Lumen Connect (including Shutdown).
-
-**Added** `lumen --help` / `-h` lists every command and works without a running desktop.
-
-**Resources** idle on labwc: about 10 MB resident, one thread, no CPU in 20 s. Binary 3.6 MB stripped.
 
 ## Build, test, run
     cargo build --release            # target/release/lumen
@@ -96,7 +70,3 @@ Settings > Keyboard writes the shortcuts into labwc's rc.xml for you.
 
 
 
-**Not tested on real hardware or full sessions:** an XFCE session, the lock screen on a real labwc session (unlock
-with a real password), suspend and lock-before-sleep, MPRIS media widget with a real player, Keep Awake with a real
-xfce4-power-manager, a second monitor. Recordings of very large areas (4K) encode on the CPU and may drop frames; the
-playback speed stays right because the real frame rate is written into the file.
