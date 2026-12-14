@@ -13,9 +13,6 @@
 - **Power profiles like Plasma:** over D-Bus as before, now also reading `PerformanceDegraded` (lap detected, hot) and `ActiveProfileHolds` (a program holds a profile) and showing them under the profile list and in Settings > Power; a switch is read back up to 4 times (slow daemons such as tuned-ppd).
 - **Security:** a root action (GPU switch) only runs tools that are root-owned files in the system folders, never a copy in a user-writable PATH folder; DISPLAY / XAUTHORITY handed to the root helper are checked; the state cache is no longer written to a predictable file in /tmp when the session has no cache folder.
 - Binary 2.81 MB (1.5.8: 2.81 MB). Tests: 256 in the shell (new: GPU result reading, switch command, power note, rfkill, tile list, opacity defaults).
-- **Not tested here:** a real XFCE or labwc session, a real hybrid GPU switch, a real power-profiles-daemon with a hold, pixels of the new tiles.
-
-
 
 
 ## Files in this release
