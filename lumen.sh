@@ -8,7 +8,9 @@
 #         xfsettingsd binding on them that would block the grab.
 #       - labwc (Wayland): add Lumen's marked keybind block to rc.xml if it is
 #         missing (Lumen writes the very same block itself at startup).
-#  3. Start Lumen (and replace the XFCE panel when running on XFCE).
+#  3. Add Lumen to autostart for both sessions, but only if it is not already
+#     there: an XDG .desktop entry for XFCE and a line in labwc's autostart.
+#  4. Start Lumen (and replace the XFCE panel when running on XFCE).
 #
 # Safe to run more than once.
 set -euo pipefail
@@ -86,10 +88,61 @@ labwc_setup() {
     command -v labwc >/dev/null 2>&1 && labwc --reconfigure >/dev/null 2>&1 || true
 }
 
+# --- 3a. XFCE autostart (XDG .desktop entry) ------------------------------
+autostart_xfce() {
+    cfgdir="${XDG_CONFIG_HOME:-$HOME/.config}/autostart"
+    desktop="$cfgdir/lumen-shell.desktop"
+    mkdir -p "$cfgdir"
+    if [ -f "$desktop" ]; then
+        # An entry that still points at an old/broken binary is not "done":
+        # replace it, otherwise leave the user's working entry alone.
+        exec_path=$(grep -m1 '^Exec=' "$desktop" | sed 's/^Exec=//; s/^"//; s/"//; s/ .*//')
+        if [ -n "$exec_path" ] && [ -x "$exec_path" ]; then
+            say "Lumen already in XFCE autostart ($desktop)"
+            return 0
+        fi
+        say "Fixing stale Lumen autostart entry ($desktop)"
+    fi
+    # Same entry Lumen's own Settings > Startup Applications writes. Exec= does
+    # not expand variables, so this one carries the absolute installed path.
+    cat > "$desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=lumen-shell
+Comment=GNOME-style top bar, dock and app grid
+Exec=$target
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-XFCE-Autostart-Override=true
+NoDisplay=true
+EOF
+    chmod 0644 "$desktop"
+    say "Added Lumen to XFCE autostart ($desktop)"
+}
+
+# --- 3b. labwc autostart (shell script) -----------------------------------
+autostart_labwc() {
+    cfgdir="${XDG_CONFIG_HOME:-$HOME/.config}/labwc"
+    file="$cfgdir/autostart"
+    mkdir -p "$cfgdir"
+    # Any real (non-comment) line starting lumen counts, including entries
+    # written by hand or by Lumen's own Settings page.
+    if [ -f "$file" ] && grep -vE '^[[:space:]]*(#|$)' "$file" | grep -q 'lumen'; then
+        say "Lumen already in labwc autostart ($file)"
+        return 0
+    fi
+    [ -f "$file" ] || printf '#!/bin/sh\n' > "$file"
+    printf '\n# lumen-shell: added by lumen.sh\n"$HOME/.local/bin/lumen" &\n' >> "$file"
+    chmod +x "$file"
+    say "Added Lumen to labwc autostart ($file)"
+}
+
 xfce_setup
 labwc_setup
+autostart_xfce
+autostart_labwc
 
-# --- 3. launch ------------------------------------------------------------
+# --- 4. launch ------------------------------------------------------------
 if [[ ${XDG_CURRENT_DESKTOP:-} == *XFCE* ]] || pgrep -x xfce4-panel >/dev/null 2>&1; then
     pkill -x xfce4-panel >/dev/null 2>&1 || true
 fi

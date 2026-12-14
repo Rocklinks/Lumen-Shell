@@ -1,4 +1,10 @@
 # Lumen 1.5.9 
+
+> **Install: just run `./lumen.sh`.** It installs the binary to `~/.local/bin`,
+> sets up the screenshot / screen-record keys and autostart for both XFCE and
+> labwc (only where they are not already set), and starts Lumen. See **How to
+> install** below.
+
 - **Quick Settings has more tiles, like GNOME, KDE and COSMIC:** *Do Not Disturb*, *Airplane Mode* (kernel rfkill, `/dev/rfkill` like gnome-settings-daemon, `rfkill` as fallback; shown only where the machine has radio switches) and *Microphone* (mute; shown only when a microphone exists). *Settings > Quick Settings > Tiles* shows or hides each optional tile (also Night Light, Caffeine, Dark Style).
 - **New Window Placement reaches Lumen Settings.** On XFCE the Settings / Lumen Connect window is put where the setting says (Center, or Under Pointer) and keeps that spot (USPosition). On labwc the policy list now has all four labwc policies (Center, Under Pointer, Cascade, Automatic); labwc's default, Cascade, was shown as "Center" before, so clicking "Center" wrote nothing.
 - **Appearance:** new *Interface* group (Animations, Overlay Scrollbars, Middle Click Paste; XFCE through xsettings, labwc through settings.ini + gsettings) and, on xfwm4, *Window Effects* (Window Shadows, Popup Shadows; both switch the compositor on).
@@ -12,14 +18,29 @@
 
 
 
-- `lumen` the binary (x86-64 Linux, stripped Rust, runs on glibc 2.39+: Arch/CachyOS, Fedora 40+, Debian 13, Ubuntu 24.04+)
-- `README.md` this file
-- `lumen-1.4.0-src.tar.gz` the source (Cargo workspace: lumen-shell, lumen-bt, lumen-connect, lumen-dbus, plus `packaging/`)
-- `arch/` `lumen-1.4.0-1-x86_64.pkg.tar.zst` (ready to install) and `PKGBUILD` (builds from source)
-- `debian/` `lumen_1.4.0-1_amd64.deb`
-- `fedora/` `lumen-1.4.0-1.x86_64.rpm` (ready to install) and `lumen.spec` (builds from source)
+## Files in this release
+- `lumen` — the binary (x86-64 Linux, stripped Rust, runs on glibc 2.39+: Arch/CachyOS, Fedora 40+, Debian 13, Ubuntu 24.04+)
+- `lumen.sh` — the installer / session setup script: **this is the one to run**
+- `lumen-1.5.9-src.tar.gz` — the source (Cargo workspace: lumen-shell, lumen-bt, lumen-connect, lumen-dbus, plus `packaging/`)
+- `README.md` — this file
 
 ## How to install
+
+**Just run the script.** From this folder:
+
+    chmod +x lumen.sh
+    ./lumen.sh
+
+That's all. The script does the whole setup:
+
+1. Installs `lumen` into `~/.local/bin/`.
+2. Sets up the screenshot / screen-record shortcuts for **XFCE** and **labwc**, but only if they are not already set up.
+3. Adds Lumen to autostart for **both** XFCE (`~/.config/autostart/lumen-shell.desktop`) and labwc (`~/.config/labwc/autostart`), but only if it is not already there.
+4. Starts Lumen (and replaces the XFCE panel on XFCE).
+
+It is safe to run again: anything already in place is left alone. No sudo and no package manager are needed.
+
+Nothing else is needed to run it. Wi-Fi uses NetworkManager and Bluetooth uses BlueZ when present.
 
 ## Build, test, run
     cargo build --release            # target/release/lumen
